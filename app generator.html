@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>App Generator</title>
+<style>
+body { font-family: Arial, sans-serif; background:#f4f4f4; padding:20px; }
+h1 { color:#333; }
+textarea { width:100%; height:80px; margin:10px 0; }
+button { padding:10px 20px; background:#4CAF50; color:white; border:none; cursor:pointer; }
+button:hover { background:#45a049; }
+#output { margin-top:20px; padding:15px; background:#fff; border:1px solid #ccc; }
+pre { background:#eee; padding:10px; overflow:auto; }
+</style>
+</head>
+<body>
+<h1>🛠️ App Generator</h1>
+<p>Describe the app you want (e.g., "to-do", "calculator", "timer"):</p>
+<textarea id="request" placeholder="e.g. A To-Do list app"></textarea>
+<button onclick="generateApp()">Generate App</button>
+<div id="output"></div>
+
+<script>
+function generateApp() {
+    const request = document.getElementById("request").value.toLowerCase();
+    let code = "";
+
+    if (request.includes("to-do")) {
+        code = `
+<!DOCTYPE html>
+<html>
+<head>
+<title>To-Do App</title>
+</head>
+<body>
+<h2>My To-Do List</h2>
+<input id="taskInput" placeholder="New task">
+<button onclick="addTask()">Add</button>
+<ul id="list"></ul>
+<script>
+function addTask() {
+    const input = document.getElementById('taskInput');
+    const li = document.createElement('li');
+    li.textContent = input.value;
+    document.getElementById('list').appendChild(li);
+    input.value = '';
+}
+<\/script>
+</body>
+</html>`;
+    } else if (request.includes("calculator")) {
+        code = `
+<!DOCTYPE html>
+<html>
+<head>
+<title>Calculator</title>
+</head>
+<body>
+<h2>Simple Calculator</h2>
+<input id="num1" type="number"> + <input id="num2" type="number">
+<button onclick="calc()">=</button>
+<span id="result"></span>
+<script>
+function calc() {
+    const a = parseFloat(document.getElementById('num1').value);
+    const b = parseFloat(document.getElementById('num2').value);
+    document.getElementById('result').textContent = a + b;
+}
+<\/script>
+</body>
+</html>`;
+    } else if (request.includes("timer") || request.includes("countdown")) {
+        code = `
+<!DOCTYPE html>
+<html>
+<head>
+<title>Timer App</title>
+</head>
+<body>
+<h2>Simple 10s Timer</h2>
+<div id="timerDisplay" style="font-size: 24px;">10</div>
+<button onclick="startTimer()">Start</button>
+<script>
+let countdown;
+function startTimer() {
+    let timeLeft = 10;
+    const display = document.getElementById('timerDisplay');
+    clearInterval(countdown); // Clear any existing timer
+    countdown = setInterval(function () {
+        if (timeLeft <= 0) {
+            clearInterval(countdown);
+            display.textContent = "Time's up!";
+        } else {
+            display.textContent = timeLeft;
+            timeLeft--;
+        }
+    }, 1000);
+}
+<\/script>
+</body>
+</html>`;
+    } else {
+        code = "Sorry, I don’t have a template for that yet! Try 'to-do', 'calculator', or 'timer'.";
+    }
+
+    document.getElementById("output").innerHTML = "<h3>Generated Code:</h3><pre>" + code.replace(/</g,"&lt;") + "</pre>";
+}
+</script>
+
+</body>
+</html>
